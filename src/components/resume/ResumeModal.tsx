@@ -29,7 +29,13 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   if (!isOpen) return null;
 
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(siteConfig.resumeUrl);
+    const fullUrl =
+      typeof window !== "undefined"
+        ? siteConfig.resumeUrl.startsWith("http")
+          ? siteConfig.resumeUrl
+          : `${window.location.origin}${siteConfig.resumeUrl}`
+        : siteConfig.resumeUrl;
+    navigator.clipboard.writeText(fullUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -181,15 +187,24 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         <div className="flex-1 min-h-0 bg-[#0E0F0C] relative overflow-hidden">
           {activeTab === "preview" ? (
             <div className="w-full h-full flex flex-col">
-              <div className="hidden xs:flex items-center justify-between px-4 py-2 bg-[#191B15]/60 border-b border-[#34362D]/50 text-[11px] font-mono-label text-[#A7A997]">
-                <span>Loaded via Cloudinary High-Res Delivery</span>
-                <span>Having trouble viewing? Switch to Summary or click Download</span>
+              <div className="hidden xs:flex items-center justify-between px-4 py-2 bg-[#191B15]/80 border-b border-[#34362D]/60 text-[11px] font-mono-label text-[#A7A997]">
+                <span className="flex items-center gap-1.5 text-[#C8F169]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C8F169] animate-pulse" />
+                  Official Resume &bull; aaradhya_pathak.pdf
+                </span>
+                <span>Having trouble previewing? Switch to Summary or click Download</span>
               </div>
-              <iframe
-                src={`${siteConfig.resumeUrl}#toolbar=1`}
+              <object
+                data={`${siteConfig.resumeUrl}#toolbar=1&navpanes=0`}
+                type="application/pdf"
                 className="w-full flex-1 border-0 bg-[#12140F]"
-                title="Aaradhya Pathak's Official Resume"
-              />
+              >
+                <iframe
+                  src={`${siteConfig.resumeUrl}#toolbar=1`}
+                  className="w-full h-full border-0 bg-[#12140F]"
+                  title="Aaradhya Pathak's Official Resume"
+                />
+              </object>
             </div>
           ) : (
             <div className="w-full h-full overflow-y-auto p-4 sm:p-8 space-y-6">

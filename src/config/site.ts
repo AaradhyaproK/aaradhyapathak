@@ -24,8 +24,7 @@ export const siteConfig = {
   openToWork: true,
   statusText: "Connect",
   formspreeUrl: "https://formspree.io/f/movdbzab",
-  resumeUrl:
-    "https://res.cloudinary.com/dsyow3tjq/image/upload/v1779368047/resume_aaradhya_2026_main__Copy__po2dq3.pdf",
+  resumeUrl: "/aaradhya_pathak.pdf",
 
   // Verified Social & Profile Links
   social: {
